@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apply — BUILD/BREAK '27</title>
+  <meta name="description" content="Application form for BUILD/BREAK '27, a 24-hour student hackathon in Bengaluru.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter+Tight:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="layout">
+  <!-- left: the event poster, which stays in view while the form scrolls -->
+  <aside class="poster">
+    <p class="poster__tag">Student hackathon · Bengaluru</p>
+    <h1 class="poster__title">Build<span class="slash">/</span><br><s>Break</s><br>'27</h1>
+    <p class="poster__lede">Twenty-four hours. Ship something, or take something apart and tell us how you did it.</p>
+
+    <dl class="facts">
+      <div><dt>When</dt><dd>13–14 Feb 2027 · 24 h</dd></div>
+      <div><dt>Where</dt><dd>Bengaluru</dd></div>
+      <div><dt>Teams</dt><dd>Solo or 2–4</dd></div>
+      <div><dt>Entry</dt><dd>Free</dd></div>
+      <div><dt>Closes</dt><dd>31 Jan 2027</dd></div>
+    </dl>
+
+    <ol class="progress" aria-label="Form progress">
+      <li data-step="A">Applicant</li>
+      <li data-step="B">Academics</li>
+      <li data-step="C">Team &amp; track</li>
+      <li data-step="D">Statement</li>
+      <li data-step="E">Consent</li>
+    </ol>
+    <p class="progress__pct"><span id="pct">0</span>% complete</p>
+  </aside>
+
+  <!-- right: the application sheet -->
+  <main class="sheet">
+    <header class="sheet__head">
+      <span>Form BB/27-A</span>
+      <span>Application for participation</span>
+      <span>Fields marked * are required</span>
+    </header>
+
+    <form id="apply" action="/register" method="post" novalidate>
+
+      <fieldset data-step="A">
+        <legend><b>A</b>Applicant</legend>
+        <div class="grid">
+          <label class="field span-2">Full name *
+            <input name="name" autocomplete="name" required maxlength="60" placeholder="As on your college ID">
+          </label>
+          <label class="field">E-mail *
+            <input name="email" type="email" autocomplete="email" required maxlength="80" placeholder="you@example.com">
+          </label>
+          <label class="field">Mobile number *
+            <input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required maxlength="10" placeholder="10 digits">
+          </label>
+          <label class="field">Date of birth *
+            <input name="dob" type="date" required min="1990-01-01" max="2011-02-13">
+          </label>
+          <label class="field">Gender *
+            <select name="gender" required>
+              <option value="">Select</option>
+              <option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset data-step="B">
+        <legend><b>B</b>Academics</legend>
+        <div class="grid">
+          <label class="field span-2">College *
+            <input name="college" required maxlength="90" placeholder="College name and city">
+          </label>
+          <label class="field">USN *
+            <input name="usn" required maxlength="10" placeholder="e.g. 1AB24CS001" class="caps">
+          </label>
+          <label class="field">Branch *
+            <select name="branch" required>
+              <option value="">Select</option>
+              <option>CSE</option><option>ISE</option><option>AI &amp; ML</option><option>ECE</option>
+              <option>EEE</option><option>Mechanical</option><option>Civil</option><option>Other</option>
+            </select>
+          </label>
+          <label class="field">Semester *
+            <select name="semester" required>
+              <option value="">Select</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset data-step="C">
+        <legend><b>C</b>Team &amp; track</legend>
+
+        <p class="label">Participating as *</p>
+        <div class="toggle" role="radiogroup">
+          <label><input type="radio" name="mode" value="Solo" checked><span>Solo</span></label>
+          <label><input type="radio" name="mode" value="Team"><span>Team</span></label>
+        </div>
+        <div class="grid team" hidden>
+          <label class="field">Team name *
+            <input name="team_name" maxlength="40" placeholder="Something memorable">
+          </label>
+          <label class="field">Team size *
+            <select name="team_size">
+              <option value="">Select</option><option>2</option><option>3</option><option>4</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="label">Track *</p>
+        <div class="tracks">
+          <label class="track track--build"><input type="radio" name="track" value="Build" required>
+            <span class="track__name">Build</span>
+            <span class="track__desc">Ship a working product from an open brief in 24 hours.</span></label>
+          <label class="track track--break"><input type="radio" name="track" value="Break">
+            <span class="track__name">Break</span>
+            <span class="track__desc">Find and report flaws in a deliberately vulnerable app.</span></label>
+          <label class="track track--defend"><input type="radio" name="track" value="Defend">
+            <span class="track__name">Defend</span>
+            <span class="track__desc">Harden and monitor a live system while it is attacked.</span></label>
+        </div>
+
+        <p class="label">Skills you bring * <small>(pick at least one)</small></p>
+        <div class="chips">
+          <label><input type="checkbox" name="skills[]" value="Frontend"><span>Frontend</span></label>
+          <label><input type="checkbox" name="skills[]" value="Backend"><span>Backend</span></label>
+          <label><input type="checkbox" name="skills[]" value="Mobile"><span>Mobile</span></label>
+          <label><input type="checkbox" name="skills[]" value="Cloud"><span>Cloud</span></label>
+          <label><input type="checkbox" name="skills[]" value="Security"><span>Security</span></label>
+          <label><input type="checkbox" name="skills[]" value="UI/UX"><span>UI/UX</span></label>
+          <label><input type="checkbox" name="skills[]" value="ML/AI"><span>ML/AI</span></label>
+          <label><input type="checkbox" name="skills[]" value="DevOps"><span>DevOps</span></label>
+        </div>
+
+        <div class="grid">
+          <label class="field">T-shirt size *
+            <select name="tshirt" required>
+              <option value="">Select</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+            </select>
+          </label>
+          <div class="field">Food preference *
+            <div class="toggle toggle--small" role="radiogroup">
+              <label><input type="radio" name="food" value="Veg" required><span>Veg</span></label>
+              <label><input type="radio" name="food" value="Non-veg"><span>Non-veg</span></label>
+              <label><input type="radio" name="food" value="Vegan"><span>Vegan</span></label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset data-step="D">
+        <legend><b>D</b>Statement</legend>
+        <label class="field">What do you want to build or break, and why? *
+          <textarea name="statement" rows="4" required minlength="30" maxlength="400"
+            placeholder="A few honest sentences. No buzzwords needed."></textarea>
+        </label>
+        <p class="counter"><span id="count">0</span> / 400 characters · minimum 30</p>
+      </fieldset>
+
+      <fieldset data-step="E">
+        <legend><b>E</b>Consent</legend>
+        <label class="check"><input type="checkbox" name="consent" value="yes" required>
+          <span>I agree to the code of conduct, and I confirm the details above are correct.</span></label>
+      </fieldset>
+
+      <button class="submit" type="submit">Submit application <span aria-hidden="true">→</span></button>
+      <p class="form-note" role="alert" hidden></p>
+    </form>
+
+    <footer class="sheet__foot">Web Technology Lab (BSL504) · Program 2 · a demonstration form for a fictional event. Nothing you enter is stored.</footer>
+  </main>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="js/form.js"></script>
+</body>
+</html>
